@@ -13,6 +13,19 @@ window.COLLE_GLAM = [
   "img": "img/glam/colosseum.webp"
  },
  {
+  "id": "imperial-war-museum-london",
+  "cat": "museum",
+  "name": {
+   "en": "Imperial War Museum London (IWM)",
+   "zh": "帝国战争博物馆"
+  },
+  "sub": "🇬🇧 UK · London",
+  "city": "London",
+  "year": 2026,
+  "rank": null,
+  "img": "img/glam/imperial-war-museum-london.webp"
+ },
+ {
   "id": "museo-delle-culture",
   "cat": "museum",
   "name": {

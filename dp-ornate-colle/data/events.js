@@ -1,6 +1,21 @@
 // 数据层。⭐ 可信源 DimLifeS Life/Gear/dimpage-colle-life/events-*.md
 window.COLLE_EVENTS = [
  {
+  "id": "beauty-and-destruction",
+  "cat": "exhibition",
+  "year": 2026,
+  "name": {
+   "en": "Beauty and Destruction: Wartime London in Art",
+   "zh": "「Beauty and Destruction」伦敦战时艺术"
+  },
+  "sub": {
+   "en": "Imperial War Museum London",
+   "zh": "帝国战争博物馆"
+  },
+  "city": "London",
+  "img": "img/events/beauty-and-destruction.webp"
+ },
+ {
   "id": "james-mcneill-whistler",
   "cat": "exhibition",
   "year": 2026,
