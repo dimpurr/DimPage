@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN" data-season="winter" data-time="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yang 的小农舍</title>
+<meta name="description" content="Yang · Dim 的小农舍：常用入口，和家庭出游的时间轴。">
+<meta name="theme-color" content="#78b650">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到内容</a>
+
+<header class="hero">
+  <canvas id="scene" role="img" aria-label="像素风的农舍、篱笆和一只黑白猫，随季节与昼夜变化"></canvas>
+  <button class="tod" id="tod" type="button" aria-label="切换昼夜"><canvas width="10" height="10"></canvas></button>
+</header>
+
+<div class="field">
+  <nav class="tabs" role="tablist" aria-label="栏目">
+    <button class="sign tab" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true">农舍</button>
+    <button class="sign tab" role="tab" id="tab-trip" aria-controls="panel-trip" aria-selected="false" tabindex="-1"><canvas id="lock-ico" width="8" height="9"></canvas>家庭出游</button>
+  </nav>
+
+  <main id="main">
+    <section class="panel home" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+      <div class="intro" data-reveal style="--i:0">
+        <div class="portrait"><div class="pic"><canvas id="avatar" width="16" height="16" aria-label="像素黑白猫头像" role="img"></canvas></div></div>
+        <div>
+          <h1>Yang<i class="dot" aria-hidden="true"></i>Dim</h1>
+          <p class="line">在像素田里种点代码，也记点日子。</p>
+        </div>
+      </div>
+      <div class="board-wrap" data-reveal style="--i:1">
+        <span class="tag">常用入口</span>
+        <ul class="board" id="board"></ul>
+      </div>
+      <div class="chest-row" id="chest-row"></div>
+      <div class="neighbor" id="neighbor"></div>
+    </section>
+
+    <section class="panel zone-trip" id="panel-trip" role="tabpanel" aria-labelledby="tab-trip" hidden>
+      <div class="gatebox" id="gatebox">
+        <div class="door" aria-hidden="true"><canvas id="door"></canvas></div>
+        <form class="sign keypad" onsubmit="return false" autocomplete="off">
+          <p class="hint">密码提示：昱昱生日四位数</p>
+          <div class="digits" role="group" aria-label="四位数字密码">
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="第 1 位">
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="第 2 位">
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="第 3 位">
+            <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="第 4 位">
+          </div>
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+          <button class="sign go" id="go" type="button">开门</button>
+        </form>
+      </div>
+      <p class="todo" id="todo">原型：输入任意四位数字即可进门。正式版换 nginx basic auth。</p>
+      <ol class="timeline" id="timeline" hidden></ol>
+    </section>
+  </main>
+
+  <footer>像素与插画均为自绘 · 字体 Fusion Pixel（OFL）</footer>
+</div>
+
+<script src="data/links.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
