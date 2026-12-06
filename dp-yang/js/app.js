@@ -48,7 +48,7 @@
       a.appendChild(ico); a.appendChild(t); li.appendChild(a); ul.appendChild(li);
     });
     // 封存的木箱（初中博客，已下线）
-    var s = window.YANG_SEALED, row = $('#chest-row');
+    var s = window.YANG_SEALED, row = $('#chest-row'); if (!s) { row.hidden = true; } else {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'sign chest'; b.setAttribute('aria-describedby', 'chest-note');
     var cv = document.createElement('canvas'); cv.className = 'box'; SP.paint(cv, 'chest');
     var t2 = document.createElement('span'); t2.className = 'grow'; t2.innerHTML = '<b></b><small></small>';
@@ -63,7 +63,7 @@
       note.innerHTML = ''; var ts = document.createElement('span'); ts.className = 'toast'; ts.textContent = s.note; note.appendChild(ts);
       clearTimeout(tm); tm = setTimeout(function () { note.innerHTML = ''; }, 2800);
     });
-    row.appendChild(b); row.appendChild(note); row.setAttribute('data-reveal', ''); row.style.setProperty('--i', 8);
+    row.appendChild(b); row.appendChild(note); row.setAttribute('data-reveal', ''); row.style.setProperty('--i', 8); }
     // 隔壁农场
     var n = window.YANG_NEIGHBOR, nb = $('#neighbor');
     var a = document.createElement('a'); a.className = 'sign gate-sign'; a.href = n.href; a.rel = 'noopener';
