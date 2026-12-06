@@ -175,8 +175,9 @@
       var ul = document.createElement('ul'); ul.className = 'shots'; ul.setAttribute('data-n', t.photos.length); ul.style.setProperty('--n', t.photos.length);
       t.photos.forEach(function (p) {
         var f = document.createElement('li'); var fg = document.createElement('figure'); fg.className = 'frame';
-        var mat = document.createElement('div'); mat.className = 'mat'; var cv = document.createElement('canvas'); SP.paintScene(cv, p.scene);
-        cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', '照片位：' + p.cap);
+        var mat = document.createElement('div'); mat.className = 'mat'; var cv;
+        if (p.src) { cv = document.createElement('img'); cv.src = p.src; cv.alt = p.cap || ''; cv.loading = 'lazy'; cv.decoding = 'async'; cv.className = 'photo'; }
+        else { cv = document.createElement('canvas'); SP.paintScene(cv, p.scene); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', '照片位：' + p.cap); }
         mat.appendChild(cv); fg.appendChild(mat);
         if (p.cap && p.cap !== '？') { var fc = document.createElement('figcaption'); fc.textContent = p.cap; fg.appendChild(fc); } f.appendChild(fg); ul.appendChild(f);
       });
