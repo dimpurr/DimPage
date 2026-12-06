@@ -156,7 +156,7 @@
   var SEAS = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
   function renderTrips() {
     var ol = $('#timeline');
-    window.YANG_TRIPS.forEach(function (t, i) {
+    window.YANG_TRIPS.slice().sort(function (x, y) { return x.start < y.start ? -1 : x.start > y.start ? 1 : 0; }).forEach(function (t, i) {
       var pend = t.status === 'pending', year = t.start.slice(0, 4);
       var li = document.createElement('li'); li.className = 'trip'; li.setAttribute('data-reveal', ''); li.setAttribute('data-season', t.season); li.setAttribute('data-status', t.status); li.style.setProperty('--i', i);
       var node = document.createElement('div'); node.className = 'node'; node.appendChild(iconCanvas(pend ? 's_pending' : 's_' + t.season));
