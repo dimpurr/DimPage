@@ -134,12 +134,21 @@
   }
   /* 出游数据在 /family/ 下，nginx 只认对的 cookie（密码=昱昱生日四位数），错了 403。 */
   function setCookie(v) { document.cookie = 'yfam=' + v + '; path=/; max-age=' + (v ? 2592000 : 0) + '; SameSite=Strict; Secure'; }
-  var tripsLoaded = false;
+  var tripsLoaded = false, tripsLoading = false, waiters = [];
   function loadTrips(animate, onFail) {
     if (tripsLoaded) { unlock(animate); return; }
+    waiters.push({ animate: animate, onFail: onFail });
+    if (tripsLoading) return;               // 自动提交 + 回车/点按钮会连发两次，只加载一回
+    tripsLoading = true;
     var s = document.createElement('script'); s.src = '/family/trips.js?t=' + Date.now();
-    s.onload = function () { if (!window.YANG_TRIPS) { onFail && onFail(); return; } tripsLoaded = true; renderTrips(); unlock(animate); };
-    s.onerror = function () { onFail && onFail(); };
+    function settle(ok) {
+      tripsLoading = false; s.remove();
+      var ws = waiters; waiters = [];
+      if (ok) { tripsLoaded = true; renderTrips(); unlock(ws.some(function (w) { return w.animate; })); }
+      else { ws.forEach(function (w) { w.onFail && w.onFail(); }); }
+    }
+    s.onload = function () { settle(!!window.YANG_TRIPS); };
+    s.onerror = function () { settle(false); };
     document.body.appendChild(s);
   }
   var unlocked = false;
@@ -156,7 +165,8 @@
   var SEAS = { spring: '春', summer: '夏', autumn: '秋', winter: '冬' };
   function renderTrips() {
     var ol = $('#timeline');
-    window.YANG_TRIPS.slice().sort(function (x, y) { return x.start < y.start ? -1 : x.start > y.start ? 1 : 0; }).forEach(function (t, i) {
+    [].slice.call(ol.querySelectorAll('li.trip')).forEach(function (n) { n.remove(); });   // 防重复渲染
+    window.YANG_TRIPS.slice().sort(function (x, y) { return x.start < y.start ? 1 : x.start > y.start ? -1 : 0; /* 新的在前 */ }).forEach(function (t, i) {
       var pend = t.status === 'pending', year = t.start.slice(0, 4);
       var li = document.createElement('li'); li.className = 'trip'; li.setAttribute('data-reveal', ''); li.setAttribute('data-season', t.season); li.setAttribute('data-status', t.status); li.style.setProperty('--i', i);
       var node = document.createElement('div'); node.className = 'node'; node.appendChild(iconCanvas(pend ? 's_pending' : 's_' + t.season));

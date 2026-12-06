@@ -158,7 +158,7 @@ h1 { margin: 0; font-size: var(--t4); line-height: 1.15; font-weight: 400; text-
 
 footer { padding: var(--s8) var(--s6) 0; text-align: center; font-size: var(--t1); color: var(--ink-2); }
 
-/* ---------- 家庭出游：门 ---------- */
+/* ---------- 家庭旅游记录：门 ---------- */
 .gatebox { display: grid; gap: var(--s8); justify-items: center; align-items: center; }
 .door canvas { width: calc(var(--p) * 2 * 36); height: calc(var(--p) * 2 * 40); max-width: 100%; }
 .keypad { width: min(100%, calc(var(--p) * 100)); display: grid; gap: var(--s4); margin: 0 var(--s2); padding: var(--s6); }
@@ -180,7 +180,7 @@ footer { padding: var(--s8) var(--s6) 0; text-align: center; font-size: var(--t1
 @keyframes fade { 0%, 40% { opacity: 1; } 100% { opacity: 0; } }
 .todo { font-size: var(--t1); color: var(--ink-2); text-align: center; margin-top: var(--s4); }
 
-/* ---------- 家庭出游：时间轴 ---------- */
+/* ---------- 家庭旅游记录：时间轴 ---------- */
 .timeline { list-style: none; margin: 0; padding: 0; counter-reset: trip; }
 .trip { position: relative; display: grid; grid-template-columns: calc(var(--p) * 14) minmax(0, 1fr); column-gap: var(--s3); padding-bottom: var(--s8); }
 .trip:last-child { padding-bottom: 0; }
