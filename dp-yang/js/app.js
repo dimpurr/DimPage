@@ -1,8 +1,27 @@
-/* app.js — 零构建、无框架。职责：季节 / 昼夜、渲染数据、tab、出游区密码门、时间轴。 */
+/* app.js — 零构建、无框架。职责：主题随机/切换、季节/昼夜、渲染数据、tab、密码门、时间轴。 */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var SP = window.YangSprites, root = document.documentElement;
   var qs = new URLSearchParams(location.search);
+
+  /* ---------- 主题：每次刷新随机，右上角可手动切换（不锁 localStorage） ---------- */
+  var THEMES = [
+    { id: 'stardew', name: '星露谷像素风格', line: '在像素田里种点代码，也记点日子。', nbTag: '隔壁农场' },
+    { id: 'petit',   name: '星布谷地风格',   line: '在小星球上种点代码，也记点日子。', nbTag: '隔壁小岛' }
+  ];
+  function themeMeta(id) {
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i];
+    return THEMES[0];
+  }
+  function isPetit() { return root.dataset.theme === 'petit'; }
+  var qTheme = qs.get('theme');
+  var currentTheme = THEMES.some(function (t) { return t.id === qTheme; })
+    ? qTheme
+    : (THEMES.some(function (t) { return t.id === root.dataset.theme; })
+        ? root.dataset.theme
+        : THEMES[Math.floor(Math.random() * THEMES.length)].id);
+  root.dataset.theme = currentTheme;
 
   /* ---------- 季节 / 昼夜 ---------- */
   function seasonOf(m) { return m >= 3 && m <= 5 ? 'spring' : m >= 6 && m <= 8 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter'; }
@@ -16,28 +35,80 @@
   }
   root.dataset.season = season; root.dataset.time = time;
 
+  function updateThemeChrome() {
+    var m = themeMeta(currentTheme);
+    var nm = $('#theme-name'), btn = $('#theme-btn'), ln = $('.line'), nbTag = $('.neighbor .gate-sign .tag');
+    if (nm) nm.textContent = m.name;
+    if (btn) btn.setAttribute('aria-label', '当前：' + m.name + '，点击更换主题');
+    if (ln) ln.textContent = m.line;
+    if (nbTag) nbTag.textContent = m.nbTag;
+    var mc = $('meta[name="theme-color"]');
+    if (mc) {
+      var cs = getComputedStyle(root);
+      var col = (isPetit() ? cs.getPropertyValue('--p-bg') : cs.getPropertyValue('--grass')).trim();
+      if (col) mc.setAttribute('content', col);
+    }
+  }
+
   function paintTod() {
-    var c = $('#tod canvas'); c.width = 10; c.height = 10; var x = c.getContext('2d');
+    var c = $('#tod canvas'); if (!c) return;
     var night = root.dataset.time === 'night';
-    x.clearRect(0, 0, 10, 10);
-    if (night) SP.stamp(x, 's_summer', 0, 0);
-    else { SP.D(x, 5, 5, 4, '#e8b64a'); SP.D(x, 7, 4, 3, getComputedStyle(root).getPropertyValue('--paper').trim()); }
+    if (isPetit() && window.PetitArt) {
+      window.PetitArt.drawIcon(c, night ? 's_summer' : 'moon', night);
+    } else {
+      c.width = 10; c.height = 10; var x = c.getContext('2d');
+      x.clearRect(0, 0, 10, 10);
+      if (night) SP.stamp(x, 's_summer', 0, 0);
+      else { SP.D(x, 5, 5, 4, '#e8b64a'); SP.D(x, 7, 4, 3, getComputedStyle(root).getPropertyValue('--paper').trim()); }
+    }
     $('#tod').setAttribute('aria-label', night ? '切换到白天' : '切换到夜晚');
   }
   function setTime(t) {
     root.dataset.time = t; try { localStorage.setItem('yang-time', t); } catch (e) {}
-    YangScene.redraw(); paintTod(); paintAll();
+    YangScene.redraw(); paintTod(); paintAll(); updateThemeChrome();
   }
 
-  /* ---------- 小画布 ---------- */
-  function iconCanvas(name, map) { var c = document.createElement('canvas'); SP.paint(c, name, map ? { map: map } : null); return c; }
-  function paintAll() {   // 依赖主题色的画布（门、头像背景等）在昼夜切换后重画
+  /* ---------- 小画布（双主题自适应） ---------- */
+  function paintIconCanvas(c, name, map) {
+    c.dataset.icon = name;
+    if (isPetit() && window.PetitArt) window.PetitArt.drawIcon(c, name, root.dataset.time === 'night');
+    else SP.paint(c, name, map ? { map: map } : null);
+    return c;
+  }
+  function iconCanvas(name, map) { return paintIconCanvas(document.createElement('canvas'), name, map); }
+  function paintAvatar() {
+    var av = $('#avatar'); if (!av) return;
+    if (isPetit() && window.PetitArt) window.PetitArt.drawAvatar(av, root.dataset.season, root.dataset.time === 'night');
+    else SP.paint(av, 'cat');
+  }
+  function paintTripCanvas(c, sceneName) {
+    c.dataset.scene = sceneName;
+    if (isPetit() && window.PetitArt) window.PetitArt.drawTripScene(c, sceneName, root.dataset.time === 'night');
+    else SP.paintScene(c, sceneName);
+  }
+  function paintAll() {   // 主题或昼夜切换后重画全部画布
+    paintAvatar();
+    $$('canvas[data-icon]').forEach(function (c) { paintIconCanvas(c, c.dataset.icon); });
+    $$('canvas[data-scene]').forEach(function (c) { paintTripCanvas(c, c.dataset.scene); });
     drawDoor(doorOpen);
+  }
+  function applyTheme(id) {
+    currentTheme = id;
+    root.dataset.theme = id;
+    updateThemeChrome();
+    YangScene.switchMode();
+    paintTod();
+    paintAll();
+  }
+  function switchRandomTheme() {
+    var pool = THEMES.filter(function (t) { return t.id !== currentTheme; });
+    var next = pool.length ? pool[Math.floor(Math.random() * pool.length)] : THEMES[0];
+    applyTheme(next.id);
   }
 
   /* ---------- 农舍 ---------- */
   function renderHome() {
-    var av = $('#avatar'); SP.paint(av, 'cat');
+    paintAvatar();
     var ul = $('#board');
     window.YANG_LINKS.forEach(function (l, i) {
       var li = document.createElement('li'); li.setAttribute('data-reveal', ''); li.style.setProperty('--i', i + 2);
@@ -50,7 +121,7 @@
     // 封存的木箱（初中博客，已下线）
     var s = window.YANG_SEALED, row = $('#chest-row'); if (!s) { row.hidden = true; } else {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'sign chest'; b.setAttribute('aria-describedby', 'chest-note');
-    var cv = document.createElement('canvas'); cv.className = 'box'; SP.paint(cv, 'chest');
+    var cv = document.createElement('canvas'); cv.className = 'box'; paintIconCanvas(cv, 'chest');
     var t2 = document.createElement('span'); t2.className = 'grow'; t2.innerHTML = '<b></b><small></small>';
     t2.firstChild.textContent = s.title; t2.lastChild.textContent = s.sub;
     var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = '封存';
@@ -64,13 +135,13 @@
       clearTimeout(tm); tm = setTimeout(function () { note.innerHTML = ''; }, 2800);
     });
     row.appendChild(b); row.appendChild(note); row.setAttribute('data-reveal', ''); row.style.setProperty('--i', 8); }
-    // 隔壁农场
+    // 隔壁农场 / 隔壁小岛
     var n = window.YANG_NEIGHBOR, nb = $('#neighbor');
     var a = document.createElement('a'); a.className = 'sign gate-sign'; a.href = n.href; a.rel = 'noopener';
-    var fish = document.createElement('canvas'); fish.className = 'fish'; SP.paint(fish, 'fish');
+    var fish = document.createElement('canvas'); fish.className = 'fish'; paintIconCanvas(fish, 'fish');
     var tt = document.createElement('span'); tt.className = 'grow'; tt.innerHTML = '<span class="tag"></span><b></b><small></small>';
-    tt.children[0].textContent = n.tag; tt.children[1].textContent = n.title; tt.children[2].textContent = n.sub;
-    var arr = document.createElement('canvas'); arr.className = 'arr'; SP.paint(arr, 'arrow');
+    tt.children[0].textContent = themeMeta(currentTheme).nbTag || n.tag; tt.children[1].textContent = n.title; tt.children[2].textContent = n.sub;
+    var arr = document.createElement('canvas'); arr.className = 'arr'; paintIconCanvas(arr, 'arrow');
     a.appendChild(fish); a.appendChild(tt); a.appendChild(arr);
     nb.appendChild(a); var post = document.createElement('div'); post.className = 'post'; nb.appendChild(post);
     var fence = document.createElement('div'); fence.className = 'fence'; fence.setAttribute('aria-hidden', 'true'); nb.appendChild(fence);
@@ -81,6 +152,10 @@
   var doorOpen = false;
   function drawDoor(open) {
     var cv = $('#door'); if (!cv) return;
+    if (isPetit() && window.PetitArt) {
+      window.PetitArt.drawDoor(cv, open, root.dataset.season, root.dataset.time === 'night');
+      return;
+    }
     var cs = getComputedStyle(root), g = function (n) { return cs.getPropertyValue(n).trim(); };
     cv.width = 36; cv.height = 40; var c = cv.getContext('2d'), R = SP.R, night = root.dataset.time === 'night', i;
     c.clearRect(0, 0, 36, 40);
@@ -132,8 +207,8 @@
     });
     $('#go').addEventListener('click', submit);
   }
-  /* 出游数据在 /family/ 下，nginx 只认对的 cookie（密码=昱昱生日四位数），错了 403。 */
-  function setCookie(v) { document.cookie = 'yfam=' + v + '; path=/; max-age=' + (v ? 2592000 : 0) + '; SameSite=Strict; Secure'; }
+  /* 旅游记录数据在 /family/ 下，nginx 只认对的 cookie（密码=昱昱生日四位数），错了 403。 */
+  function setCookie(v) { document.cookie = 'yfam=' + v + '; path=/; max-age=' + (v ? 2592000 : 0) + '; SameSite=Strict' + (location.protocol === 'https:' ? '; Secure' : ''); }
   var tripsLoaded = false, tripsLoading = false, waiters = [];
   function loadTrips(animate, onFail) {
     if (tripsLoaded) { unlock(animate); return; }
@@ -155,8 +230,8 @@
   function unlock(animate) {
     if (unlocked) return; unlocked = true;
     var box = $('#gatebox'); doorOpen = true; drawDoor(true);
-    $('#lock-ico').replaceWith(Object.assign(iconCanvas('unlock'), { id: 'lock-ico' }));
-    var done = function () { box.hidden = true; $('#timeline').hidden = false; $('#todo').hidden = true; stagger('#timeline [data-reveal]'); };
+    var lk = $('#lock-ico'); if (lk) lk.replaceWith(Object.assign(iconCanvas('unlock'), { id: 'lock-ico' }));
+    var done = function () { box.hidden = true; $('#timeline').hidden = false; var td = $('#todo'); if (td) td.hidden = true; stagger('#timeline [data-reveal]'); };
     if (animate) { box.classList.add('opening'); setTimeout(done, 700); } else done();
   }
   function stagger(sel) { [].slice.call(document.querySelectorAll(sel)).forEach(function (el, i) { el.style.setProperty('--i', i); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }); }
@@ -176,7 +251,14 @@
       var tm = document.createElement('time'); tm.textContent = t.range; tm.setAttribute('datetime', t.start);
       h.appendChild(tg); h.appendChild(tm);
       if (pend) { var st = document.createElement('span'); st.className = 'tag'; st.textContent = '待确认'; h.appendChild(st); }
-      var h3 = document.createElement('h3'); t.title.split(' · ').forEach(function (w, k) { if (k) { var sp0 = document.createElement('i'); sp0.className = 'sep'; h3.appendChild(sp0); } h3.appendChild(document.createTextNode(w)); });
+      var h3 = document.createElement('h3');
+      var parts = t.title.split(' · ');
+      parts.forEach(function (w, k) {
+        var seg = document.createElement('span'); seg.className = 'city';
+        seg.textContent = w;
+        if (k < parts.length - 1) { var sp0 = document.createElement('i'); sp0.className = 'sep'; seg.appendChild(sp0); }
+        h3.appendChild(seg);
+      });
       pg.appendChild(h); pg.appendChild(h3);
       var sp = document.createElement('p');
       if (pend) { sp.className = 'note'; sp.textContent = '照片还在翻，路线等确认后补上。'; }
@@ -186,8 +268,8 @@
       t.photos.forEach(function (p) {
         var f = document.createElement('li'); var fg = document.createElement('figure'); fg.className = 'frame';
         var mat = document.createElement('div'); mat.className = 'mat'; var cv;
-        if (p.src) { cv = document.createElement('img'); cv.src = p.src; cv.alt = p.cap || ''; cv.loading = 'lazy'; cv.decoding = 'async'; cv.className = 'photo'; }
-        else { cv = document.createElement('canvas'); SP.paintScene(cv, p.scene); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', '照片位：' + p.cap); }
+        if (p.src) { cv = document.createElement('img'); cv.src = p.src; cv.alt = p.cap || ''; cv.loading = 'eager'; cv.decoding = 'sync'; cv.className = 'photo'; }
+        else { cv = document.createElement('canvas'); paintTripCanvas(cv, p.scene); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', '照片位：' + (p.cap || '待补')); }
         mat.appendChild(cv); fg.appendChild(mat);
         if (p.cap && p.cap !== '？') { var fc = document.createElement('figcaption'); fc.textContent = p.cap; fg.appendChild(fc); } f.appendChild(fg); ul.appendChild(f);
       });
@@ -222,7 +304,8 @@
   /* ---------- 启动 ---------- */
   YangScene.init($('#scene'));
   $('#tod').addEventListener('click', function () { setTime(root.dataset.time === 'night' ? 'day' : 'night'); });
-  renderHome(); paintTod();
+  var tb = $('#theme-btn'); if (tb) tb.addEventListener('click', switchRandomTheme);
+  renderHome(); updateThemeChrome(); paintTod();
   $('#lock-ico').replaceWith(Object.assign(iconCanvas('lock'), { id: 'lock-ico' }));
   setupGate(); drawDoor(false);
   if (/(?:^|; )yfam=\d{4}/.test(document.cookie)) { loadTrips(false, function () { setCookie(''); }); }

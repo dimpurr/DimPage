@@ -40,12 +40,12 @@
         var sx = Math.floor(r() * W), sy = Math.floor(r() * 26), on = ((tick + i * 3) % 16) < 13;
         if (on) { R(sx, sy, 1, 1, C.star); if (i % 5 === 0) { R(sx - 1, sy, 3, 1, C.star); R(sx, sy - 1, 1, 3, C.star); } }
       }
-      var mx = Math.round(W * .82), my = 11;
+      var mx = Math.round(W * (W < 150 ? .30 : .46)), my = 11;
       disc(mx, my, 5, '#f4efd0'); disc(mx + 3, my - 1, 4, C['sky-1']);
     } else {
-      var w = season() === 'winter';
-      disc(Math.round(W * .84), w ? 13 : 9, w ? 3 : 4, C.sun);
-      if (!w) { disc(Math.round(W * .84), 9, 2, '#fffbe0'); }
+      var w = season() === 'winter', sunx = Math.round(W * (W < 150 ? .30 : .46));
+      disc(sunx, w ? 13 : 9, w ? 3 : 4, C.sun);
+      if (!w) { disc(sunx, 9, 2, '#fffbe0'); }
     }
     // 云
     var n = Math.max(3, Math.floor(W / 45));
@@ -226,7 +226,19 @@
     }
   }
 
+  var pW = 0, pH = 0, pDpr = 1, frozen = false;
+  function isPetit() { return document.documentElement.dataset.theme === 'petit'; }
+
   function draw() {
+    if (isPetit() && window.PetitArt) {
+      ctx.save();
+      ctx.setTransform(pDpr, 0, 0, pDpr, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      window.PetitArt.drawHero(ctx, pW, pH, season(), isNight(), tick);
+      ctx.restore();
+      return;
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     readColors();
     ctx.imageSmoothingEnabled = false;
     sky(); heavens(); hills();
@@ -247,6 +259,18 @@
 
   function layout() {
     var cw = document.documentElement.clientWidth;
+    if (isPetit()) {
+      pDpr = Math.min(2, window.devicePixelRatio || 1);
+      pW = cw;
+      pH = cw >= 1280 ? 280 : cw >= 820 ? 248 : 206;
+      cv.width = Math.round(pW * pDpr);
+      cv.height = Math.round(pH * pDpr);
+      cv.style.width = pW + 'px';
+      cv.style.height = pH + 'px';
+      cv.style.marginLeft = '0px';
+      document.documentElement.style.setProperty('--scene-h', pH + 'px');
+      return;
+    }
     S = cw >= 1280 ? 5 : cw >= 820 ? 4 : 3;
     W = Math.ceil(cw / S) + 2;
     cv.width = W; cv.height = H;
@@ -258,9 +282,10 @@
   function loop() { tick++; draw(); }
   function start() {
     stop();
+    if (frozen) { draw(); return; }
     reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     draw();
-    if (!reduce) timer = setInterval(loop, 160);   // ≈6fps：像素动画不需要更高
+    if (!reduce) timer = setInterval(loop, isPetit() ? 50 : 160);
   }
   function stop() { if (timer) clearInterval(timer); timer = null; }
 
@@ -271,7 +296,8 @@
       document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
     },
     redraw: function () { if (ctx) { draw(); } },
-    freeze: function (t) { stop(); tick = t || 0; draw(); }   // 截图用：固定一帧
+    switchMode: function () { if (ctx) { layout(); start(); } },
+    freeze: function (t) { frozen = true; stop(); tick = t || 0; draw(); }   // 截图用：固定一帧
     , layout: layout
   };
 })();

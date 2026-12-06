@@ -1,0 +1,418 @@
+/* petit.css — 「星布谷地风格」（Petit Planet × 动物森友会）主题覆写。
+   全部限定在 [data-theme="petit"] 下，不干扰「星露谷像素风格」的像素网格与样式。 */
+
+[data-theme="petit"] {
+  --p-font: "SF Pro Rounded", "Hiragino Maru Gothic ProN", "PingFang SC", "Rounded Mplus 1c", "Microsoft YaHei", ui-rounded, system-ui, -apple-system, sans-serif;
+  --p-ease: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --p-ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* 白天默认（春） */
+  --p-bg: #eef7ec;
+  --p-bg-2: #dff0de;
+  --p-dot: rgba(114, 184, 134, 0.22);
+  --p-card: #fffdf8;
+  --p-card-soft: rgba(255, 253, 248, 0.86);
+  --p-border: #eadbc6;
+  --p-border-hi: #f6ede0;
+  --p-lip: rgba(132, 108, 82, 0.16);
+  --p-shadow: 0 6px 0 var(--p-lip), 0 14px 32px rgba(96, 82, 66, 0.08);
+  --p-shadow-sm: 0 3px 0 var(--p-lip), 0 6px 16px rgba(96, 82, 66, 0.07);
+  --p-ink: #4a3b32;
+  --p-ink-2: #816f63;
+  --p-accent: #55b88a;
+  --p-accent-soft: #e2f6ec;
+  --p-gold: #f6c44f;
+  --p-gold-d: #c99224;
+  --p-tag-bg: #fff4d2;
+  --p-tag-ink: #7a5724;
+  --p-pill-bg: rgba(255, 253, 248, 0.9);
+  --p-pill-on: #55b88a;
+  --p-pill-on-ink: #ffffff;
+  --p-board-bg: rgba(255, 251, 242, 0.82);
+  --p-trail: #c7d9c2;
+}
+
+[data-theme="petit"][data-season="summer"] {
+  --p-bg: #eaf6f3; --p-bg-2: #d8eee9; --p-dot: rgba(86, 184, 166, 0.20);
+  --p-accent: #44b5a6; --p-accent-soft: #def5f1; --p-pill-on: #44b5a6; --p-trail: #b9ded6;
+}
+[data-theme="petit"][data-season="autumn"] {
+  --p-bg: #f8f1e4; --p-bg-2: #efe3cb; --p-dot: rgba(214, 148, 76, 0.20);
+  --p-accent: #df8a44; --p-accent-soft: #fcecd8; --p-pill-on: #df8a44; --p-trail: #e0c9a8;
+}
+[data-theme="petit"][data-season="winter"] {
+  --p-bg: #edf3fb; --p-bg-2: #dfe9f7; --p-dot: rgba(124, 168, 224, 0.22);
+  --p-accent: #689fe0; --p-accent-soft: #e4f0fc; --p-pill-on: #689fe0; --p-trail: #c4d7ee;
+}
+
+/* 夜晚 = 星海模式（Starsea Twilight） */
+[data-theme="petit"][data-time="night"] {
+  --p-bg: #171a38;
+  --p-bg-2: #21244c;
+  --p-dot: rgba(255, 232, 168, 0.16);
+  --p-card: rgba(36, 40, 76, 0.90);
+  --p-card-soft: rgba(34, 38, 72, 0.82);
+  --p-border: rgba(255, 234, 178, 0.22);
+  --p-border-hi: rgba(255, 245, 214, 0.14);
+  --p-lip: rgba(8, 10, 26, 0.48);
+  --p-shadow: 0 6px 0 var(--p-lip), 0 16px 36px rgba(6, 8, 24, 0.35);
+  --p-shadow-sm: 0 3px 0 var(--p-lip), 0 8px 18px rgba(6, 8, 24, 0.28);
+  --p-ink: #f6efe0;
+  --p-ink-2: #c2bddc;
+  --p-accent: #7ce2cc;
+  --p-accent-soft: rgba(124, 226, 204, 0.16);
+  --p-gold: #ffd76a;
+  --p-gold-d: #b88822;
+  --p-tag-bg: rgba(255, 215, 106, 0.18);
+  --p-tag-ink: #ffe594;
+  --p-pill-bg: rgba(38, 42, 82, 0.86);
+  --p-pill-on: #ffd76a;
+  --p-pill-on-ink: #272038;
+  --p-board-bg: rgba(32, 36, 70, 0.72);
+  --p-trail: rgba(255, 228, 152, 0.34);
+}
+
+/* ---------- 全局基础 ---------- */
+html[data-theme="petit"] { background: var(--p-bg); }
+[data-theme="petit"] body {
+  display: flex; flex-direction: column; min-height: 100dvh;
+  font: 15px / 1.65 var(--p-font);
+  color: var(--p-ink);
+  background: var(--p-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+[data-theme="petit"] main { flex: 1; }
+[data-theme="petit"] canvas,
+[data-theme="petit"] svg,
+[data-theme="petit"] img { image-rendering: auto; }
+[data-theme="petit"] :focus-visible { outline: 3px solid var(--p-gold); outline-offset: 3px; border-radius: 14px; }
+
+/* ---------- 页头与右上角控制 ---------- */
+[data-theme="petit"] .hero {
+  background: var(--p-bg);
+}
+[data-theme="petit"] .hero-ctrls {
+  top: 14px; right: 16px; gap: 10px;
+}
+[data-theme="petit"] .theme-btn {
+  height: 38px; padding: 0 10px 0 14px; gap: 8px;
+  border-radius: 999px;
+  background: var(--p-pill-bg); color: var(--p-ink);
+  border: 2px solid var(--p-border);
+  box-shadow: var(--p-shadow-sm);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
+  transition: transform 220ms var(--p-ease), box-shadow 220ms var(--p-ease), background 200ms;
+}
+[data-theme="petit"] .theme-btn:hover { transform: translateY(-2px); }
+[data-theme="petit"] .theme-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--p-lip); }
+[data-theme="petit"] .theme-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff7cc, var(--p-gold));
+  box-shadow: 0 0 8px rgba(246, 196, 79, 0.7);
+}
+[data-theme="petit"] .theme-swap {
+  padding: 2px 8px; border-radius: 999px;
+  background: var(--p-accent-soft); color: #246b4e;
+  font-size: 12px; font-weight: 700; line-height: 1.4;
+  box-shadow: none;
+}
+[data-theme="petit"][data-time="night"] .theme-swap { color: var(--p-accent); }
+[data-theme="petit"] .tod {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--p-pill-bg);
+  border: 2px solid var(--p-border);
+  box-shadow: var(--p-shadow-sm);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: transform 220ms var(--p-ease), box-shadow 220ms var(--p-ease);
+}
+[data-theme="petit"] .tod:hover { transform: translateY(-2px) rotate(-10deg); }
+[data-theme="petit"] .tod:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--p-lip); }
+[data-theme="petit"] .tod canvas { width: 22px; height: 22px; }
+
+/* ---------- 星野柔彩背景 ---------- */
+[data-theme="petit"] .field {
+  flex: 1; display: flex; flex-direction: column;
+  background:
+    radial-gradient(circle at 12% 18%, var(--p-bg-2) 0, transparent 42%),
+    radial-gradient(circle at 88% 36%, var(--p-bg-2) 0, transparent 44%),
+    var(--p-bg);
+  padding-bottom: 48px;
+}
+[data-theme="petit"] .field::before {
+  background: radial-gradient(circle, var(--p-dot) 2px, transparent 2.4px) 0 0 / 44px 44px;
+  -webkit-mask: none; mask: none;
+}
+[data-theme="petit"] .field::after {
+  background: radial-gradient(circle, var(--p-dot) 1.5px, transparent 2px) 22px 22px / 44px 44px;
+  -webkit-mask: none; mask: none; opacity: 0.7;
+}
+
+/* ---------- 唯一柔圆标签 ---------- */
+[data-theme="petit"] .tag {
+  padding: 3px 12px; margin: 0; border-radius: 999px;
+  font-size: 12px; font-weight: 700; line-height: 1.5;
+  background: var(--p-tag-bg); color: var(--p-tag-ink);
+  border: 1.5px solid var(--p-border); box-shadow: none;
+}
+
+/* ---------- 动森风胶囊 Tab ---------- */
+[data-theme="petit"] .tabs {
+  gap: 12px; padding: 18px 20px 0;
+}
+[data-theme="petit"] .tab {
+  margin: 0; padding: 11px 22px; gap: 8px;
+  border-radius: 999px; font-size: 16px; font-weight: 700; line-height: 1.3;
+  background: var(--p-pill-bg); color: var(--p-ink);
+  border: 2px solid var(--p-border);
+  box-shadow: var(--p-shadow-sm);
+  text-shadow: none;
+  transition: transform 240ms var(--p-ease), background 200ms, color 200ms, box-shadow 220ms;
+}
+[data-theme="petit"] .tab::before,
+[data-theme="petit"] .tab::after { display: none; }
+[data-theme="petit"] .tab:hover { transform: translateY(-2px); }
+[data-theme="petit"] .tab canvas { width: 20px; height: 20px; }
+[data-theme="petit"] .tab[aria-selected="true"] {
+  background: var(--p-pill-on); color: var(--p-pill-on-ink);
+  border-color: transparent; transform: translateY(-2px);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.14), 0 10px 22px rgba(72, 130, 110, 0.18);
+}
+
+/* ---------- 面板入场（柔和弹性，替代像素拉幕） ---------- */
+[data-theme="petit"] .panel { padding: 28px 20px 0; }
+[data-theme="petit"] .panel.enter { animation: pFadeIn 320ms var(--p-ease-soft) both; }
+@keyframes pFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+[data-theme="petit"] [data-reveal] { animation: pPop 420ms var(--p-ease) both; animation-delay: calc(var(--i, 0) * 65ms); }
+@keyframes pPop { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+/* ---------- 首页：个人卡片 ---------- */
+[data-theme="petit"] .home { gap: 28px; }
+[data-theme="petit"] .intro { gap: 20px; }
+[data-theme="petit"] .portrait {
+  position: relative; padding: 7px; border-radius: 30px;
+  background: var(--p-card); border: 2.5px solid var(--p-border);
+  box-shadow: var(--p-shadow);
+}
+[data-theme="petit"] .portrait::after {
+  content: "✦"; position: absolute; right: -6px; top: -8px;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 13px;
+  background: var(--p-gold); color: #5c3e12;
+  border: 2px solid var(--p-card); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+[data-theme="petit"] .portrait .pic { border-radius: 22px; overflow: hidden; background: none; }
+[data-theme="petit"] .portrait canvas { width: 92px; height: 92px; }
+[data-theme="petit"] h1 {
+  font-size: 30px; font-weight: 800; letter-spacing: -0.01em;
+  color: var(--p-ink); text-shadow: none;
+}
+[data-theme="petit"] h1 .dot {
+  width: 10px; height: 10px; margin: 0 10px; border-radius: 3px;
+  transform: rotate(45deg); background: var(--p-gold); box-shadow: none;
+}
+[data-theme="petit"] .line {
+  margin-top: 6px; font-size: 15px; color: var(--p-ink-2); text-wrap: balance;
+}
+
+/* ---------- 常用入口：星布谷地 Nook 软萌面板 ---------- */
+[data-theme="petit"] .board-wrap { padding-bottom: 0; margin-top: 8px; }
+[data-theme="petit"] .board-wrap > .tag {
+  top: 0; left: 24px; padding: 4px 14px;
+  background: var(--p-card); color: var(--p-ink);
+  border: 2px solid var(--p-border); box-shadow: var(--p-shadow-sm);
+}
+[data-theme="petit"] .board {
+  margin: 14px 0 0; padding: 30px 20px 22px; gap: 14px;
+  border-radius: 28px;
+  background: var(--p-board-bg);
+  border: 2.5px solid var(--p-border);
+  box-shadow: var(--p-shadow);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+[data-theme="petit"] .board::before,
+[data-theme="petit"] .board::after { display: none; }
+[data-theme="petit"] .board li:nth-child(even) { margin-top: 0; }
+
+/* 软萌入口卡片 */
+[data-theme="petit"] .sign {
+  margin: 0; padding: 14px 16px; gap: 14px;
+  border-radius: 22px;
+  background: var(--p-card); color: var(--p-ink);
+  border: 2px solid var(--p-border);
+  box-shadow: var(--p-shadow-sm);
+  transition: transform 240ms var(--p-ease), box-shadow 240ms var(--p-ease), border-color 200ms;
+}
+[data-theme="petit"] .sign::before,
+[data-theme="petit"] .sign::after { display: none; }
+[data-theme="petit"] .sign:hover {
+  transform: translateY(-4px);
+  border-color: var(--p-accent);
+  box-shadow: 0 7px 0 var(--p-lip), 0 14px 26px rgba(80, 100, 96, 0.12);
+}
+[data-theme="petit"] .sign:active,
+[data-theme="petit"] .sign.is-down {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--p-lip);
+}
+[data-theme="petit"] .sign b {
+  font-size: 17px; font-weight: 700; line-height: 1.3; word-spacing: 0;
+  color: var(--p-ink); text-shadow: none;
+}
+[data-theme="petit"] .sign small {
+  font-size: 12.5px; color: var(--p-ink-2); margin-top: 3px; line-height: 1.45;
+}
+[data-theme="petit"] .ico {
+  width: 50px; height: 50px; padding: 7px; border-radius: 16px;
+  display: grid; place-items: center;
+  background: var(--p-accent-soft); border: 1.5px solid var(--p-border); box-shadow: none;
+}
+[data-theme="petit"] .ico canvas,
+[data-theme="petit"] .board .ico canvas { width: 34px; height: 34px; }
+[data-theme="petit"] .board li:nth-child(2) .ico { background: rgba(124, 194, 242, 0.22); }
+[data-theme="petit"] .board li:nth-child(3) .ico { background: rgba(132, 201, 160, 0.24); }
+[data-theme="petit"] .board li:nth-child(4) .ico { background: rgba(248, 200, 120, 0.28); }
+
+/* ---------- 隔壁小岛（弟弟 yu.dimchen.com 友情航线卡） ---------- */
+[data-theme="petit"] .neighbor { margin-top: 8px; }
+[data-theme="petit"] .neighbor .gate-sign {
+  width: min(100%, 420px); margin-right: 0; padding: 16px 20px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(160, 224, 250, 0.36) 0%, rgba(186, 240, 198, 0.34) 100%), var(--p-card);
+  border: 2px solid var(--p-border);
+  box-shadow: var(--p-shadow);
+}
+[data-theme="petit"][data-time="night"] .neighbor .gate-sign {
+  background: linear-gradient(135deg, rgba(84, 148, 212, 0.24) 0%, rgba(92, 198, 174, 0.2) 100%), var(--p-card);
+}
+[data-theme="petit"] .neighbor .gate-sign canvas.fish { width: 42px; height: 42px; }
+[data-theme="petit"] .neighbor .gate-sign canvas.arr { width: 26px; height: 26px; }
+[data-theme="petit"] .neighbor .gate-sign .tag { margin-bottom: 4px; display: inline-block; }
+[data-theme="petit"] .post { display: none; }
+[data-theme="petit"] .fence {
+  height: 20px; margin: 22px 0 0; border-radius: 999px;
+  background: repeating-linear-gradient(90deg, var(--p-trail) 0 10px, transparent 10px 22px) center / 100% 3px no-repeat;
+}
+[data-theme="petit"] .fence::before,
+[data-theme="petit"] .fence::after { display: none; }
+
+[data-theme="petit"] footer {
+  padding: 28px 20px 0; font-size: 12.5px; color: var(--p-ink-2);
+}
+
+/* ---------- 家庭旅游记录：童话密码门 ---------- */
+[data-theme="petit"] .gatebox { gap: 28px; }
+[data-theme="petit"] .door canvas { width: 180px; height: 200px; }
+[data-theme="petit"] .keypad {
+  width: min(100%, 380px); padding: 26px; gap: 16px; border-radius: 28px;
+  background: var(--p-card); border: 2.5px solid var(--p-border);
+  box-shadow: var(--p-shadow);
+}
+[data-theme="petit"] .hint { color: var(--p-ink); font-size: 15px; font-weight: 600; }
+[data-theme="petit"] .digits { gap: 12px; justify-content: center; }
+[data-theme="petit"] .digits input {
+  width: 54px; height: 60px; border-radius: 18px;
+  font: 700 24px / 1 var(--p-font);
+  color: var(--p-ink); background: var(--p-bg);
+  border: 2px solid var(--p-border);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.06);
+  caret-color: var(--p-accent);
+  transition: border-color 180ms, transform 180ms var(--p-ease), box-shadow 180ms;
+}
+[data-theme="petit"] .digits input:focus {
+  border-color: var(--p-accent); transform: translateY(-2px);
+  box-shadow: 0 0 0 4px var(--p-accent-soft);
+}
+[data-theme="petit"] .keypad .go {
+  padding: 12px 24px; border-radius: 999px;
+  font-size: 16px; font-weight: 700;
+  background: var(--p-gold); color: #4a3310;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 0 var(--p-gold-d), 0 8px 18px rgba(201, 146, 36, 0.25);
+}
+[data-theme="petit"] .keypad .go:hover { transform: translateY(-2px); }
+[data-theme="petit"] .keypad .go:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--p-gold-d); }
+[data-theme="petit"] .msg { color: #d96b5c; font-size: 13px; font-weight: 600; min-height: 20px; }
+[data-theme="petit"] .gatebox.nope .keypad { animation: pShake 360ms ease; }
+@keyframes pShake { 0%,100% { transform: none; } 25% { transform: translateX(-7px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } }
+
+/* ---------- 家庭旅游记录：星轨手账时间轴 ---------- */
+[data-theme="petit"] .trip {
+  grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; padding-bottom: 28px;
+}
+[data-theme="petit"] .trip::before {
+  left: 23px; top: 54px; bottom: 8px; width: 3px; border-radius: 3px;
+  background: repeating-linear-gradient(180deg, var(--p-trail) 0 8px, transparent 8px 16px);
+}
+[data-theme="petit"] .node {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--p-card); border: 2.5px solid var(--p-border);
+  box-shadow: var(--p-shadow-sm);
+}
+[data-theme="petit"] .node canvas { width: 28px; height: 28px; }
+[data-theme="petit"] .page {
+  margin: 0; padding: 24px 24px 22px; gap: 10px;
+  border-radius: 26px; overflow: hidden;
+  background: var(--p-card); color: var(--p-ink);
+  border: 2.5px solid var(--p-border);
+  box-shadow: var(--p-shadow);
+}
+[data-theme="petit"] .page::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+  background: var(--ribbon, var(--p-accent)); opacity: 0.9;
+}
+[data-theme="petit"] .trip[data-status="pending"] .page {
+  background-color: var(--p-card);
+  background-image: none; border-style: dashed;
+}
+[data-theme="petit"] .page header { margin-top: 6px; gap: 10px; }
+[data-theme="petit"] .page time { font-size: 13px; font-weight: 600; color: var(--p-ink-2); opacity: 1; }
+[data-theme="petit"] .page h3 { font-size: 20px; font-weight: 800; line-height: 1.3; color: var(--p-ink); }
+[data-theme="petit"] .page h3 .sep {
+  width: 7px; height: 7px; margin: 0 8px; border-radius: 2px;
+  transform: rotate(45deg); box-shadow: none;
+}
+[data-theme="petit"] .stops { font-size: 13.5px; color: var(--p-ink-2); line-height: 1.75; opacity: 1; }
+[data-theme="petit"] .note { font-size: 13.5px; color: var(--p-ink-2); }
+[data-theme="petit"] .shots { gap: 14px; margin-top: 8px; }
+@media (max-width: 819px) { [data-theme="petit"] .shots[data-n="3"] > :first-child canvas { aspect-ratio: 16 / 9; } }
+[data-theme="petit"] .frame .mat {
+  padding: 7px; border-radius: 18px;
+  background: var(--p-bg); border: 1.5px solid var(--p-border);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 240ms var(--p-ease), box-shadow 240ms var(--p-ease);
+}
+[data-theme="petit"] .frame:hover .mat {
+  transform: translateY(-4px) rotate(-0.6deg);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+[data-theme="petit"] .frame canvas,
+[data-theme="petit"] .frame .mat img.photo {
+  border-radius: 12px; box-shadow: none;
+}
+[data-theme="petit"] .frame figcaption {
+  margin-top: 7px; font-size: 12.5px; font-weight: 600; color: var(--p-ink-2);
+}
+
+/* ---------- 响应式 ---------- */
+@media (min-width: 820px) {
+  [data-theme="petit"] .panel, [data-theme="petit"] .tabs { padding-left: 32px; padding-right: 32px; }
+  [data-theme="petit"] .board { padding: 34px 26px 26px; gap: 16px; }
+  [data-theme="petit"] .portrait canvas { width: 110px; height: 110px; }
+  [data-theme="petit"] .gatebox { gap: 40px; }
+}
+@media (min-width: 1280px) {
+  [data-theme="petit"] .home {
+    grid-template-columns: 310px minmax(0, 1fr); column-gap: 44px;
+    grid-template-areas: "intro board" "intro chest" "intro gate";
+  }
+  [data-theme="petit"] .neighbor .gate-sign { align-self: stretch; width: 100%; }
+  [data-theme="petit"] .portrait canvas { width: 148px; height: 148px; }
+  [data-theme="petit"] h1 { font-size: 34px; }
+  [data-theme="petit"] .trip { grid-template-columns: 52px minmax(0, 1fr); column-gap: 20px; }
+  [data-theme="petit"] .page {
+    grid-template-columns: 290px minmax(0, 1fr); column-gap: 28px; padding: 28px;
+  }
+}

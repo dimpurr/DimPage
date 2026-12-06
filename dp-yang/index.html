@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-season="winter" data-time="day">
+<html lang="zh-CN" data-season="winter" data-time="day" data-theme="stardew">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7,15 +7,24 @@
 <meta name="description" content="Yang · Dim 的小农舍：常用入口，和家庭旅游记录的时间轴。">
 <meta name="theme-color" content="#78b650">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="tokens.css?v=105042">
-<link rel="stylesheet" href="style.css?v=105042">
+<script>(function(){var q=new URLSearchParams(location.search).get('theme');var T=['stardew','petit'];document.documentElement.dataset.theme=T.indexOf(q)>=0?q:T[Math.floor(Math.random()*T.length)];})();</script>
+<link rel="stylesheet" href="tokens.css?v=20261206c">
+<link rel="stylesheet" href="style.css?v=20261206c">
+<link rel="stylesheet" href="petit.css?v=20261206c">
 </head>
 <body>
 <a class="skip" href="#main">跳到内容</a>
 
 <header class="hero">
-  <canvas id="scene" role="img" aria-label="像素风的农舍、篱笆和一只黑白猫，随季节与昼夜变化"></canvas>
-  <button class="tod" id="tod" type="button" aria-label="切换昼夜"><canvas width="10" height="10"></canvas></button>
+  <canvas id="scene" role="img" aria-label="随季节、昼夜与主题变化的农舍与小星球风景，和一只黑白猫"></canvas>
+  <div class="hero-ctrls">
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="切换页面主题">
+      <span class="theme-dot" aria-hidden="true"></span>
+      <span class="theme-name" id="theme-name">星露谷像素风格</span>
+      <span class="theme-swap" aria-hidden="true">换</span>
+    </button>
+    <button class="tod" id="tod" type="button" aria-label="切换昼夜"><canvas width="10" height="10"></canvas></button>
+  </div>
 </header>
 
 <div class="field">
@@ -56,17 +65,17 @@
           <button class="sign go" id="go" type="button">开门</button>
         </form>
       </div>
-      <p class="todo" id="todo">原型：输入任意四位数字即可进门。正式版换 nginx basic auth。</p>
       <ol class="timeline" id="timeline" hidden></ol>
     </section>
   </main>
 
-  <footer>像素与插画均为自绘 · 字体 Fusion Pixel（OFL）</footer>
+  <footer>像素与插画均为自绘 · 每次刷新随机换风格 · 字体 Fusion Pixel（OFL）</footer>
 </div>
 
-<script src="data/links.js?v=105042"></script>
-<script src="js/sprites.js?v=105042"></script>
-<script src="js/scene.js?v=105042"></script>
-<script src="js/app.js?v=105042"></script>
+<script src="data/links.js?v=20261206c"></script>
+<script src="js/sprites.js?v=20261206c"></script>
+<script src="js/petit-scene.js?v=20261206c"></script>
+<script src="js/scene.js?v=20261206c"></script>
+<script src="js/app.js?v=20261206c"></script>
 </body>
 </html>
