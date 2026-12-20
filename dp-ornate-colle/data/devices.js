@@ -44,6 +44,14 @@ window.COLLE_DEVICES = [
   "img": "img/devices/iphone-12-pro-max.webp"
  },
  {
+  "id": "honor-magic-v2",
+  "cat": "phone",
+  "year": 2026,
+  "name": "Honor Magic V2",
+  "sub": "foldable",
+  "img": "img/devices/honor-magic-v2.webp"
+ },
+ {
   "id": "keychron-k8-max",
   "cat": "peripheral",
   "year": 2025,
