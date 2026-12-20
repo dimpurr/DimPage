@@ -172,6 +172,14 @@ window.COLLE_DEVICES = [
   "img": "img/devices/rx-6800-xt.webp"
  },
  {
+  "id": "8bitdo-pro-2",
+  "cat": "console",
+  "year": 2026,
+  "name": "8BitDo Pro 2",
+  "sub": "controller",
+  "img": "img/devices/8bitdo-pro-2.webp"
+ },
+ {
   "id": "8bitdo-lite-2",
   "cat": "console",
   "year": 2024,
