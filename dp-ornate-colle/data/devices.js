@@ -410,5 +410,61 @@ window.COLLE_DEVICES = [
   "name": "Lenovo A789",
   "sub": "the first one",
   "img": "img/devices/lenovo-a789.webp"
+ },
+ {
+  "id": "xreal-one-pro",
+  "cat": "other",
+  "year": 2026,
+  "name": "XREAL One Pro",
+  "sub": "AR glasses",
+  "img": "img/devices/xreal-one-pro.webp"
+ },
+ {
+  "id": "dji-action-5-pro",
+  "cat": "other",
+  "year": 2025,
+  "name": "DJI Osmo Action 5 Pro",
+  "sub": "action camera",
+  "img": "img/devices/dji-action-5-pro.webp"
+ },
+ {
+  "id": "dji-action-2",
+  "cat": "other",
+  "year": 2025,
+  "name": "DJI Action 2",
+  "sub": "action camera",
+  "img": "img/devices/dji-action-2.webp"
+ },
+ {
+  "id": "philips-329p1h",
+  "cat": "other",
+  "year": 2025,
+  "name": "Philips 329P1H",
+  "sub": "31.5″ 4K monitor",
+  "img": "img/devices/philips-329p1h.webp"
+ },
+ {
+  "id": "asus-vp28uqgl",
+  "cat": "other",
+  "year": 2023,
+  "name": "ASUS VP28UQGL",
+  "sub": "28″ 4K monitor",
+  "img": "img/devices/asus-vp28uqgl.webp"
+ },
+ {
+  "id": "dell-s2721ds",
+  "cat": "other",
+  "year": null,
+  "name": "Dell S2721DS",
+  "sub": "27″ QHD monitor · a gift",
+  "img": "img/devices/dell-s2721ds.webp"
+ },
+ {
+  "id": "apple-watch-s6",
+  "cat": "other",
+  "year": null,
+  "name": "Apple Watch",
+  "sub": "watch",
+  "img": "img/devices/apple-watch-s6.webp"
  }
 ];
