@@ -124,6 +124,14 @@ window.COLLE_DEVICES = [
   "img": "img/devices/smartisan-t2.webp"
  },
  {
+  "id": "ipad-pro-m1",
+  "cat": "phone",
+  "year": 2022,
+  "name": "iPad Pro (M1)",
+  "sub": "tablet",
+  "img": "img/devices/ipad-pro-m1.webp"
+ },
+ {
   "id": "launchkey-mini-mk3",
   "cat": "peripheral",
   "year": 2022,
@@ -194,6 +202,14 @@ window.COLLE_DEVICES = [
   "name": "iPad mini 6",
   "sub": "tablet",
   "img": "img/devices/ipad-mini-6.webp"
+ },
+ {
+  "id": "xperia-5",
+  "cat": "phone",
+  "year": 2021,
+  "name": "Sony Xperia 5",
+  "sub": "",
+  "img": "img/devices/xperia-5.webp"
  },
  {
   "id": "mac-mini-m1",
