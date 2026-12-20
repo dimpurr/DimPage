@@ -410,5 +410,37 @@ window.COLLE_DEVICES = [
   "name": "Lenovo A789",
   "sub": "the first one",
   "img": "img/devices/lenovo-a789.webp"
+ },
+ {
+  "id": "xreal-one-pro",
+  "cat": "other",
+  "year": 2026,
+  "name": "XREAL One Pro",
+  "sub": "AR glasses",
+  "img": "img/devices/xreal-one-pro.webp"
+ },
+ {
+  "id": "dji-action-5-pro",
+  "cat": "other",
+  "year": 2025,
+  "name": "DJI Osmo Action 5 Pro",
+  "sub": "action camera",
+  "img": "img/devices/dji-action-5-pro.webp"
+ },
+ {
+  "id": "dji-action-2",
+  "cat": "other",
+  "year": 2025,
+  "name": "DJI Action 2",
+  "sub": "action camera",
+  "img": "img/devices/dji-action-2.webp"
+ },
+ {
+  "id": "apple-watch-s6",
+  "cat": "other",
+  "year": null,
+  "name": "Apple Watch",
+  "sub": "watch",
+  "img": "img/devices/apple-watch-s6.webp"
  }
 ];
