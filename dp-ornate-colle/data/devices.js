@@ -439,7 +439,7 @@ window.COLLE_DEVICES = [
   "id": "apple-watch-s6",
   "cat": "other",
   "year": null,
-  "name": "Apple Watch",
+  "name": "Apple Watch Series 6",
   "sub": "watch",
   "img": "img/devices/apple-watch-s6.webp"
  }
