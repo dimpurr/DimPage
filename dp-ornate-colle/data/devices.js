@@ -174,7 +174,7 @@ window.COLLE_DEVICES = [
  {
   "id": "8bitdo-lite-2",
   "cat": "console",
-  "year": 2021,
+  "year": 2024,
   "name": "8BitDo Lite 2",
   "sub": "controller",
   "img": "img/devices/8bitdo-lite-2.webp"
