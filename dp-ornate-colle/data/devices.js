@@ -124,12 +124,12 @@ window.COLLE_DEVICES = [
   "img": "img/devices/iphone-se2.webp"
  },
  {
-  "id": "smartisan-t2",
+  "id": "smartisan-nut-pro-2-se",
   "cat": "phone",
   "year": 2022,
-  "name": "Smartisan T2",
+  "name": "Smartisan Nut Pro 2 SE",
   "sub": "",
-  "img": "img/devices/smartisan-t2.webp"
+  "img": "img/devices/smartisan-nut-pro-2-se.webp"
  },
  {
   "id": "ipad-pro-m1",
